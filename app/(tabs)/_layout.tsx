@@ -1,35 +1,66 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
+export default function TabsLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+    <>
+      <Tabs
+        screenOptions={{
+          headerTintColor: "blue",
         }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+      >
+        <Tabs.Screen
+          name="history"
+          options={{
+            headerTitle: "PunctureWala",
+            tabBarIcon: ({ focused, color }) => (
+              <Ionicons
+                name={focused ? "time" : "time-outline"}
+                size={30}
+                color={color}
+              />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="home"
+          options={{
+            headerTitle: "PunctureWala",
+            tabBarIcon: ({ focused, color }) => (
+              <Ionicons
+                name={focused ? "home" : "home-outline"}
+                size={30}
+                color={color}
+              />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="help"
+          options={{
+            headerTitle: "PunctureWala",
+            tabBarIcon: ({ focused, color }) => (
+              <Ionicons
+                name={focused ? "help-circle" : "help-circle-outline"}
+                size={30}
+                color={color}
+              />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="profile"
+          options={{
+            headerTitle: "PunctureWala",
+            tabBarIcon: ({ focused, color }) => (
+              <MaterialIcons
+                name={focused ? "person" : "person-outline"}
+                size={30}
+                color={color}
+              />
+            ),
+          }}
+        />
+      </Tabs>
+    </>
   );
 }
